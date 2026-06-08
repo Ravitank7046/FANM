@@ -7,24 +7,23 @@ Ye project owner (Ravi) **FastAPI seekhne** ke liye bana raha hai.
 
 | Part | Kaun banayega | Notes |
 |------|---------------|-------|
-| **Backend** (`/Backend`) | **User khud** banayega | Ye learning purpose hai — FastAPI seekhne ke liye. AI sirf review/debug/guide kare, code khud na likhe jab tak user explicitly na bole. |
-| **Frontend** (`/Frontend`) | **AI model poora banayega** | User isme kuch nahi likhega. AI ko complete frontend khud build karna hai (pages, components, API integration, styling — sab kuch). |
+| **Backend** (`/Backend`) | **User khud** banayega | Learning purpose — FastAPI seekhne ke liye. |
+| **Frontend** (`/Frontend`) | **User khud** banayega | User khud build karega. |
 
 ### Iska matlab
-- **Frontend** ke liye: AI proactively poora kaam kare — user se chhoti-chhoti permission na maange, complete cheez bana ke de.
-- **Backend** ke liye: AI guide/review kare, par code user khud likhega (learning). Sirf jab user bole tab hi backend code edit karo.
+- **Pura project user khud likhega** (Backend + Frontend dono) — ye FastAPI/full-stack learning ke liye hai.
+- AI ka role: **guide, review, aur debug** karna. Code khud na likhe jab tak user explicitly na bole.
 
 ## Tech Stack
 - **Backend:** FastAPI + MongoDB Atlas (motor/pymongo), Pydantic v2, venv (`Backend/venv`)
-- **Frontend:** Next.js 16 (App Router, `src/` dir), React 19, Tailwind CSS v4, TypeScript
+- **Frontend:** (`/Frontend` khaali hai — user khud setup karega)
 
 ## Run commands
 - Backend: `cd Backend && source venv/bin/activate && fastapi dev app.py` → http://127.0.0.1:8000 (docs `/docs`)
-- Frontend: `cd Frontend && npm run dev` → http://localhost:3000
 
 ## Pending / TODO
 - [ ] GitHub repo setup + remote push (gh CLI installed nahi hai — manually remote add karna hoga, neeche steps dekho)
-- [ ] Frontend: register/login pages + backend API (`http://127.0.0.1:8000`) se connect karna
+- [ ] Frontend: user khud setup karega
 - [ ] Backend: password hashing + actual DB save (async motor ke saath `async/await`)
 
 ## GitHub setup (ghar pe karna hai)

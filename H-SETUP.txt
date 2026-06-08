@@ -1,0 +1,106 @@
+==================================================================
+        GHAR PE SETUP - STEP BY STEP (FANM Project)
+==================================================================
+GitHub Repo: https://github.com/Ravitank7046/FANM.git
+Username   : Ravitank7046
+------------------------------------------------------------------
+
+NOTE: Code GitHub pe hai, lekin node_modules, venv aur .env file
+      GitHub pe NAHI jaate (security/size ke liye). Isliye ghar pe
+      ye 3 cheezein dobara setup karni padengi. Neeche sab steps hain.
+
+==================================================================
+STEP 0: PEHLE OFFICE SE PUSH ZAROORI HAI
+==================================================================
+Ghar jaane se PEHLE office me ye chalao (warna naya code nahi aayega):
+
+    cd /home/codeexp/Desktop/FS
+    git add -A
+    git commit -m "office ka kaam"
+    git push
+
+(Agar pehli baar push kar rahe ho to username = Ravitank7046,
+ password = GitHub Personal Access Token, GitHub ka password NAHI.)
+
+
+==================================================================
+STEP 1: GHAR PE CODE CLONE KARO (sirf pehli baar)
+==================================================================
+Jahan rakhna ho wahan terminal kholo, phir:
+
+    git clone https://github.com/Ravitank7046/FANM.git
+    cd FANM
+
+(Username + Personal Access Token poochhega - daal do.)
+
+>> Agar ghar pe pehle se clone kiya hua hai, to clone mat karo,
+   sirf naya code laane ke liye ye chalao:
+
+    cd FANM
+    git pull
+
+
+==================================================================
+STEP 2: FRONTEND
+==================================================================
+Frontend folder abhi KHAALI hai - ise tum khud setup karoge
+(jaise chaho: Next.js / React / etc). Abhi koi command nahi.
+
+
+==================================================================
+STEP 3: BACKEND SETUP (FastAPI) - sirf pehli baar venv banana
+==================================================================
+    cd Backend
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install -r requirements.txt
+
+>> Agli baar se sirf itna:  source venv/bin/activate
+
+
+==================================================================
+STEP 4: BACKEND .env FILE BANAO (ZAROORI - ye GitHub pe nahi aati)
+==================================================================
+Backend folder ke andar ".env" naam ki nayi file banao,
+aur usme ye 2 line daalo (password apna RaviTank wala, < > ke BINA):
+
+    MONGO_URI=mongodb+srv://ecom:RaviTank@ecom.8ulxjcq.mongodb.net/?appName=Ecom
+    MONDO_DB=ecommerce_farm
+
+(Reference ke liye Backend/.env.example file me structure diya hua hai.)
+
+
+==================================================================
+STEP 5: BACKEND CHALAO
+==================================================================
+    cd Backend
+    source venv/bin/activate
+    fastapi dev app.py
+
+API  : http://127.0.0.1:8000
+Docs : http://127.0.0.1:8000/docs
+
+
+==================================================================
+ROZ KA WORKFLOW (office <-> ghar sync rakhne ke liye)
+==================================================================
+KAAM SHURU KARNE SE PEHLE (naya code laane ke liye):
+    git pull
+
+KAAM KHATAM HONE KE BAAD (apna code bhejne ke liye):
+    git add -A
+    git commit -m "aaj kya kiya"
+    git push
+
+>> Hamesha pehle PULL, baad me PUSH. Tabhi dono jagah same code rahega.
+
+
+==================================================================
+AGAR ATAK JAO TO
+==================================================================
+- "could not read Username" error  -> Personal Access Token use karo
+  (GitHub > Settings > Developer settings > Tokens (classic) >
+   Generate, scope: "repo" tick karo)
+- Frontend chale par backend nahi  -> .env file check karo (STEP 4)
+- "bad auth" MongoDB error          -> .env me password < > ke bina ho
+==================================================================
