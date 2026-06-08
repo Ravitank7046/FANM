@@ -1,0 +1,28 @@
+# ===== Backend (Python / FastAPI) =====
+Backend/venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+.pytest_cache/
+
+# Environment / secrets (NEVER commit)
+.env
+*.env
+.env.*
+!.env.example
+
+# ===== Frontend (Next.js / Node) =====
+Frontend/node_modules/
+Frontend/.next/
+Frontend/out/
+Frontend/build/
+Frontend/.vercel/
+*.tsbuildinfo
+Frontend/next-env.d.ts
+
+# ===== Editor / OS =====
+.DS_Store
+*.log
+.idea/
