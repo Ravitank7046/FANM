@@ -1,12 +1,13 @@
 from config.db import user_collection
-from models.authModel import RegisterUser,LoginUser
+from models import authModel
 from fastapi.exceptions import HTTPException
 import bcrypt
 import jwt
 from datetime import datetime,timedelta,timezone
 from config.env import ENVConfig
+import bson
 
-async def registerService(data:RegisterUser):
+async def registerService(data:authModel.RegisterUser):
   check_exist = await user_collection.find_one({"email":data.email.lower()})
   if check_exist:
     raise HTTPException(status_code=400,detail="User Already Exists")
@@ -26,7 +27,7 @@ async def registerService(data:RegisterUser):
   }
 
 
-async def loginService(data:LoginUser):
+async def loginService(data:authModel.LoginUser):
   check_exist = await user_collection.find_one({"email":data.email.lower()})
   if not check_exist:
     raise HTTPException(status_code=400,detail="Invalid credential")
@@ -42,3 +43,11 @@ async def loginService(data:LoginUser):
     "message":"Login Successfully",
     "token":token
   }
+
+async def profileService(userId:str):
+  check_exist = await user_collection.find_one(bson.ObjectId(userId))
+  if not check_exist:
+    raise HTTPException(404,"User Not Found")
+  del check_exist['password'] 
+  check_exist['_id'] = str(check_exist['_id'])
+  return check_exist
